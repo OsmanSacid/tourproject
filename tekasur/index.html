@@ -54,8 +54,6 @@ button,input{font:inherit}
 #txt.dawn .box .ref{color:#6b4a2a}
 #txt b{font-weight:700}
 .day b{font-weight:800}
-#who{position:absolute;right:2.2cqw;top:2.2cqw;background:#1d1a2b;color:#fff;font:800 1.8cqw/1 Metin;padding:.9cqw 1.4cqw;border-radius:9cqw;opacity:0;transform:translateX(3cqw);transition:.5s}
-#who.on{opacity:1;transform:none}
 :focus-visible{outline:3px solid #ffcf33;outline-offset:2px}
 #note{position:fixed;left:0;right:0;bottom:0;background:#14111ff5;padding:16px 24px 20px;font-size:clamp(16px,1.7vw,24px);z-index:4;max-height:50vh;overflow:auto}
 #note a{color:#9fd0ff;white-space:nowrap}
@@ -74,12 +72,15 @@ kbd{font:inherit;font-weight:800;background:#1d1a2b;color:#fff;border-radius:6px
 #script h3{font:800 17px/1.3 Metin;margin:18px 0 2px;color:#b03a12}
 #script p{margin:0 0 6px}
 #script a{color:#b03a12;font:600 16px Metin}
-@media print{#script{padding:0}#script a{display:none}#script section{break-inside:avoid}}
+mark{background:#ffcf33;color:#1d1a2b;font:800 .85em Metin,sans-serif;border-radius:6px;padding:1px 8px;white-space:nowrap}
+#script .ml{display:block;margin:6px 0;padding:6px 12px;background:#dcefe2;border-radius:8px;break-inside:avoid}
+#script i{color:#6b6478}
+@media print{mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}#script{padding:0}#script a{display:none}#script section{break-inside:avoid}}
 </style>
 </head>
 <body>
 <main id="wrap">
- <div id="stage"><canvas id="cv" role="img" aria-label="Animasyonlu sahne"></canvas><div id="txt" aria-live="polite"></div><div id="who"></div></div>
+ <div id="stage"><canvas id="cv" role="img" aria-label="Animasyonlu sahne"></canvas><div id="txt" aria-live="polite"></div></div>
 </main>
 <div id="note" hidden></div>
 <div id="script" hidden></div>
@@ -325,7 +326,7 @@ draw(t,Z){const k=E(Z,17,21);fillAll(grad(0,H,mix('#3fa4ec','#e8894a',k),mix('#a
  const q=(a,b)=>Z>a&&Z<b?pop(Z,a,.35)*(1-E(Z,b-.25,b)):0;
  bub('Biz daha|kalabalığız!',330,352,q(3,8));bub('Hayır, biz daha|güçlüyüz!',1270,352,q(8,13),-1);bub('Bizim reislerimiz|daha çok!',330,352,q(13,17.5));
  bub('O zaman ölülerimizi|de sayalım!',1270,352,q(18,24),-1);bub('Şu kabir de|bizden!',330,352,q(24,30))}},
-{sp:2,dur:28,th:'day',name:'Doymayan göz',st:[18.9],amb:{wind:.7},
+{sp:2,dur:28,th:'day',name:'Doymayan göz',st:[18.32],amb:{wind:.7},
 html:`<div style="left:5%;top:8%;width:45%;display:grid;gap:1.6cqw">
 <h2 data-t=".4" class="gk" style="font-size:4.8cqw">Bir vadi yetmez</h2>
 <div class="box" data-t="4"><p>“Âdemoğlunun iki vadi dolusu malı olsa üçüncüsünü ister. Onun içini ancak <b>toprak</b> doldurur. Allah tövbe edenin tövbesini kabul eder.”</p><p class="ref">Hadis, mealen. Buhârî 6439; Müslim 1048</p></div>
@@ -357,7 +358,7 @@ draw(t,Z){const gr=E(Z,3,14),ye=E(Z,15,20),de=E(Z,20,26),r=1-E(Z,8,11),k=ye;fill
 {sp:2,dur:29,rec:[[1,2]],th:'day',name:'1. âyet: oyalanma',st:[15.9],amb:{wind:.5},
 html:`<div class="c" style="top:3.5%;width:74%"><div class="box" data-t="1.6">${V('Tekâsür, 1','أَلۡهَىٰكُمُ ٱلتَّكَاثُرُ','“Nesep ve malla böbürlenip yarışma sizleri oyaladıkça oyaladı;”')}</div></div>
 <div class="c" style="top:87%;width:80%"><div class="box" data-t="16" style="padding-block:.7cqw"><p><b>Oyalanmak:</b> önemsizin peşinde koşarken asıl önemli olanı unutmak.</p></div></div>`,
-note:`(Tilavet bitince.) Şimdi sûremizin birinci âyeti: “Nesep ve malla böbürlenip yarışma sizleri oyaladıkça oyaladı.” (Tıklayın.) Dikkat edin, âyet “oyaladı” diyor. Bugün ölü saymıyoruz belki; takipçi sayıyoruz, beğeni sayıyoruz. Kimin telefonu daha yeni, kimin ayakkabısı daha pahalı, kimin arabası daha hızlı? Hep koşuyoruz. Ama kimse durup sormuyor: Bu yarışın bitiş çizgisi nerede?`,
+note:`(Tilavet bitince.) Şimdi sûremizin birinci âyeti: {{1:“Nesep ve malla böbürlenip yarışma sizleri oyaladıkça oyaladı.”}} (Tıklayın.) Dikkat edin, âyet “oyaladı” diyor. Bugün ölü saymıyoruz belki; takipçi sayıyoruz, beğeni sayıyoruz. Kimin telefonu daha yeni, kimin ayakkabısı daha pahalı, kimin arabası daha hızlı? Hep koşuyoruz. Ama kimse durup sormuyor: Bu yarışın bitiş çizgisi nerede?`,
 draw(t,Z){daySky(t,'#2a86e4','#7fd0ff','#d6f6ff');clouds(t,5,330,470,'#fff','#bfe0fb',-30,1.1);
  city(t*60,690,'#7fb2e8','#a9d2f7',.95);city(t*170,740,'#4d7fd0','#ffe9a0',.8,40);
  g.fillStyle='#e8663f';g.fillRect(0,720,W,200);g.fillStyle='#c94f2f';g.fillRect(0,720,W,12);g.fillStyle='#fff';for(let i=0;i<9;i++){const x=(i*240-(t*620)%240)-60;g.beginPath();poly(x,800,x+130,800,x+118,810,x-12,810);g.fill()}
@@ -369,7 +370,7 @@ draw(t,Z){daySky(t,'#2a86e4','#7fd0ff','#d6f6ff');clouds(t,5,330,470,'#fff','#bf
  at(1400,500,E(Z,4,5.5),0,()=>{sh('#1d1a2b',()=>rr(-134,-62,284,140,24),0);sh('#ffcf33',()=>rr(-142,-70,284,140,24));txt('Daha fazla',0,-34,32,INK);txt(floor(1200+t*t*37).toLocaleString('tr'),0,22,64,'#fff',{st:12})})}},
 {sp:3,dur:31,rec:[[2,7.5]],th:'dark',name:'2. âyet: bitiş çizgisi',st:[6.9],amb:{wind:1,heart:.2},
 html:`<div class="c" style="top:4%;width:84%"><div data-t="7">${V('Tekâsür, 2','حَتَّىٰ زُرۡتُمُ ٱلۡمَقَابِرَ','“O kadar ki, kabirlere kadar uzanıp, onları da hesaba katar oldunuz.”')}</div></div>`,
-note:`(Karakter durunca.) Yarışın bitiş çizgisi işte burası. (Tıklayın, tilavet bitsin.) İkinci âyet: “O kadar ki, kabirlere kadar uzanıp, onları da hesaba katar oldunuz.” Âyetin kelime anlamı “kabirleri ziyaret ettiniz” demek. Müfessirler bunu “ölüp kabre girene kadar bu yarış sizi oyaladı” diye de açıklar. Zengin de gidecek, fakir de. Ve kucağımızdaki her şey orada elimizden düşecek.`,
+note:`(Karakter durunca.) Yarışın bitiş çizgisi işte burası. (Tıklayın, tilavet bitsin.) İkinci âyet: {{2:“O kadar ki, kabirlere kadar uzanıp, onları da hesaba katar oldunuz.”}} Âyetin kelime anlamı “kabirleri ziyaret ettiniz” demek. Müfessirler bunu “ölüp kabre girene kadar bu yarış sizi oyaladı” diye de açıklar. Zengin de gidecek, fakir de. Ve kucağımızdaki her şey orada elimizden düşecek.`,
 draw(t,Z){const d=Z<5?Z-Z*Z/10:2.5,k=E(Z,1,7),X=d*620;fillAll(grad(0,H,mix('#5a3f8f','#1b1838',k),mix('#e0705a','#57406f',k),mix('#ffc27a','#b8705f',k)));
  stars(t,50,E(Z,6,12));sun(1260,L(470,600,k),70,mix('#ffb35a','#f28a5a',k),'#ff9a5a');clouds(t,5,250,430,mix('#f7a58a','#6b4a78',k),mix('#a8628f','#3a2c55',k),9,1.2,9);
  city(X*.12+200,730,mix('#5a3a72','#2f2549',k),mix('#ffd27a','#54406e',k),.75,12);hills(690,14,.004,'#2a2243',X*.4);
@@ -381,7 +382,7 @@ draw(t,Z){const d=Z<5?Z-Z*Z/10:2.5,k=E(Z,1,7),X=d*620;fillAll(grad(0,H,mix('#5a3
  mist(t,760,'#a79ac9',.32*k);
  const run=Z<4.8,mo=Z<3?'greedy':'fear',dp=Z-5.4;
  chr(430,858,run?Z*(1-Z*.05):t,{...EMIR,s:1.2,pose:run?'run':'sad',mood:run?mo:'sad',look:.7,sp:10});
- if(Z>4.8)LUX.slice(0,6).forEach((q,i)=>{const u=cl((dp-i*.35+.5)*1.5),b=u<1?0:abs(sin(min((dp-i*.35)*5,PI)))*14;const x=430+(i-2.5)*92*u;item(q,x,L(720,846+(i%2)*10,u*u)-b,.85,u*(i-2.5)*.35)});
+ if(Z>4.8)LUX.slice(0,6).forEach((q,i)=>{const u=cl((dp-i*.15+.5)*1.5),b=u<1?0:abs(sin(min((dp-i*.15)*5,PI)))*14;const x=430+(i-2.5)*92*u;item(q,x,L(720,846+(i%2)*10,u*u)-b,.85,u*(i-2.5)*.35)});
  vig(.35+.35*k);grain(t)}},
 {sp:3,dur:29,th:'dark',name:'Üç yolcu',st:[8.9],amb:{wind:.8,pad:.5},
 html:`<div class="c" style="top:5%;width:86%"><p data-t=".8" style="font-size:2.7cqw">“Ölüyü kabre kadar üç şey takip eder: <b>ailesi, malı ve ameli.</b><br>İkisi geri döner, biri kalır.”</p><p class="ref" data-t="2">Hadis, mealen. Buhârî, Rikâk 42; Müslim, Zühd 5</p></div>
@@ -399,7 +400,7 @@ draw(t,Z){const w=E(Z,9,18),lt=E(Z,17,23);fillAll(grad(0,H,'#0f1030','#2b2550','
 html:`<div class="c" style="top:-1%;width:90%"><div class="ar" data-t="1" style="font-size:12cqw;line-height:1.6;color:#fff">كَلَّا</div></div>
 <div style="left:4%;top:43%;width:33%;text-align:center"><div data-t="3">${V('Tekâsür, 3','كَلَّا سَوۡفَ تَعۡلَمُونَ','“Hayır, asla doğru değil bu yaptığınız! (Ölüm gelecek ve) bileceksiniz (bunun ne demek olduğunu)!”')}</div></div>
 <div style="right:4%;top:43%;width:33%;text-align:center"><div data-t="16.6">${V('Tekâsür, 4','ثُمَّ كَلَّا سَوۡفَ تَعۡلَمُونَ','“Hayır, hayır! (Öldükten sonra diriltilip kabirlerinizden çıkarılacak ve bir de o zaman) bileceksiniz (ne demekmiş bu yaptığınız).”')}</div></div>`,
-note:`(Her âyetin tilaveti bitince okuyun, sesinizi yükseltin.) “Kellâ!” Hayır! Asla! Allah bu gidişe “dur” diyor. “Hayır, asla doğru değil bu yaptığınız! Bileceksiniz!” (Tıklayın, tilavet bitsin.) Ve bir daha: “Hayır, hayır! Bileceksiniz!” Birincisi ölüm anında, ikincisi kabirden kaldırılınca. Aynı uyarı iki kere geliyorsa, mesele gerçekten büyüktür.`,
+note:`(Her âyetin tilaveti bitince okuyun, sesinizi yükseltin.) “Kellâ!” Hayır! Asla! Allah bu gidişe “dur” diyor. {{3:“Hayır, asla doğru değil bu yaptığınız! Bileceksiniz!”}} (Tıklayın, tilavet bitsin.) Ve bir daha: {{4:“Hayır, hayır! Bileceksiniz!”}} Birincisi ölüm anında, ikincisi kabirden kaldırılınca. Aynı uyarı iki kere geliyorsa, mesele gerçekten büyüktür.`,
 draw(t,Z){const fl=[1,1.25,15.4,15.7,27].reduce((a,b)=>max(a,Z>=b?1-cl((Z-b)/.45):0),0),q=E(Z,1,1.3)*(1-E(Z,1.6,2.8))+E(Z,15.4,15.6)*(1-E(Z,15.9,17));
  g.save();if(CALM!==1)g.translate(sin(t*61)*13*q,cos(t*53)*10*q);
  fillAll(grad(0,H,'#0b0a1c','#221a3c','#43263f'));clouds(t,7,60,260,'#3b3357','#1a1530',38,1.9,3);clouds(t,5,130,320,'#4b3f66','#241c3e',60,1.5,31);
@@ -414,7 +415,7 @@ html:`<div class="c" style="top:2.5%;width:90%"><div data-t=".6">${V('Tekâsür,
 <div style="left:4.5%;width:28%;top:83.5%;text-align:center"><div data-t="16"><h2 style="font-size:2.9cqw">İlme’l-yakîn</h2><p>Bilerek emin olmak</p></div></div>
 <div style="left:36%;width:28%;top:83.5%;text-align:center"><div data-t="21"><h2 style="font-size:2.9cqw">Ayne’l-yakîn</h2><p>Gözle görerek emin olmak</p></div></div>
 <div style="left:67.5%;width:28%;top:83.5%;text-align:center"><div data-t="26"><h2 style="font-size:2.9cqw">Hakka’l-yakîn</h2><p>Yaşayarak emin olmak</p></div></div>`,
-note:`(Tilavet bitince.) Beşinci âyet: “Eğer ilme dayalı bir kesinlikle bilmiş olsaydınız, yapmazdınız.” Âlimler kesin bilgiyi üç basamakta anlatır. (Tıklayın.) Uzakta duman görürsün, orada ateş olduğunu bilirsin: ilme’l-yakîn. (Tıklayın.) Yaklaşır, ateşi gözünle görürsün: ayne’l-yakîn. (Tıklayın.) Ateşin içine düşer, yanarsın: hakka’l-yakîn. Allah bize daha birinci basamaktayken, geri dönmek mümkünken haber veriyor.`,
+note:`(Tilavet bitince.) Beşinci âyet: {{5:“Eğer ilme dayalı bir kesinlikle bilmiş olsaydınız, yapmazdınız.”}} Âlimler kesin bilgiyi üç basamakta anlatır. (Tıklayın.) Uzakta duman görürsün, orada ateş olduğunu bilirsin: ilme’l-yakîn. (Tıklayın.) Yaklaşır, ateşi gözünle görürsün: ayne’l-yakîn. (Tıklayın.) Ateşin içine düşer, yanarsın: hakka’l-yakîn. Allah bize daha birinci basamaktayken, geri dönmek mümkünken haber veriyor.`,
 draw(t,Z){fillAll(grad(0,H,'#0c0a18','#1a1222','#2a1420'));
  const P=(x,a,f)=>{const k=pop(Z,a,.7);if(k<=0)return;g.save();g.translate(x+225,528);g.scale(k,k);g.rotate((x-575)*.00003);g.beginPath();g.rect(-215,-205,430,410);g.save();g.clip();f();g.restore();g.beginPath();g.rect(-215,-205,430,410);g.lineJoin='miter';g.lineWidth=9;g.strokeStyle='#f4ead6';g.stroke();g.restore()};
  P(65,15.4,()=>{g.fillStyle=grad(-205,205,'#5a5f8f','#c98f7a');g.fillRect(-215,-205,430,410);sh('#3b3558',()=>poly(-230,120,-90,-40,10,60,120,-70,240,110,240,220,-230,220),4);for(let i=0;i<9;i++){const q=(t*.12+i/9)%1;g.globalAlpha=(1-q)*.8;g.fillStyle='#4b4858';g.beginPath();circ(100+q*70+sin(t+i)*8,-50-q*160,16+q*44);g.fill()}g.globalAlpha=1;sh('#5a7a5a',()=>poly(-230,130,240,110,240,220,-230,220),4);chr(-110,196,t,{...EMIR,s:.68,look:.9,mood:'sad',pose:'point'})});
@@ -426,7 +427,7 @@ html:`<div class="c" style="top:4%;width:88%"><div data-t="2.5" data-u="15.8">${
 <div class="c" style="top:4%;width:88%"><div data-t="16.6" data-u="33">${V('Tekâsür, 7','ثُمَّ لَتَرَوُنَّهَا عَيۡنَ ٱلۡيَقِينِ','“Nihayet gözlerinizle görecek (görmeye dayalı kesinlikle bilecek)siniz onu!”')}</div></div>
 <div class="c" style="top:6%;width:80%"><div data-t="33.8"><h2 style="font-size:4.4cqw;color:#ffe2a8">Bizim yaktığımız ateş, cehennem ateşinin yetmiş parçasından biridir.</h2><p class="ref">Hadis, mealen. Buhârî 3265</p></div></div>
 <div class="c" style="top:31%;width:80%"><p data-t="46" style="font-size:3cqw">Bu haber bize bugün geldi. <b>Dönmek için hâlâ vakit var.</b></p></div>`,
-note:`(Tilavet bitince yavaş ve alçak sesle.) “Elbette göreceksiniz o Kızgın Alevli Ateş’i.” (Tıklayın, tilavet bitsin.) “Nihayet gözlerinizle göreceksiniz onu.” O gün mal da, evlat da, takipçi de fayda vermeyecek. (Tıklayın.) Efendimiz haber veriyor: Bizim yaktığımız ateş, cehennem ateşinin yetmiş parçasından yalnızca biri. Bir kibrit alevine parmağımızı üç saniye tutamıyoruz. (Durun.) Ama şunu unutmayın: Bu âyetler bizi ümitsiz bırakmak için değil, kurtarmak için indi. (Tıklayın.) Dönmek için hâlâ vakit var.`,
+note:`(Tilavet bitince yavaş ve alçak sesle.) {{6:“Elbette göreceksiniz o Kızgın Alevli Ateş’i.”}} (Tıklayın, tilavet bitsin.) {{7:“Nihayet gözlerinizle göreceksiniz onu.”}} O gün mal da, evlat da, takipçi de fayda vermeyecek. (Tıklayın.) Efendimiz haber veriyor: Bizim yaktığımız ateş, cehennem ateşinin yetmiş parçasından yalnızca biri. Bir kibrit alevine parmağımızı üç saniye tutamıyoruz. (Durun.) Ama şunu unutmayın: Bu âyetler bizi ümitsiz bırakmak için değil, kurtarmak için indi. (Tıklayın.) Dönmek için hâlâ vakit var.`,
 draw(t,Z){const z=1+E(Z,0,38)*.14,h=.35+E(Z,1,6)*.65+E(Z,16,18)*.12,q=CALM?0:(E(Z,2,2.6)*(1-E(Z,3,5))+E(Z,15.6,16)*(1-E(Z,16.4,17.4)))*7+1.3;
  g.save();g.translate(800+sin(t*47)*q,620+cos(t*41)*q);g.scale(z,z);g.translate(-800,-620);
  fillAll(grad(0,H,'#0a0206','#2c0508','#7a1206','#d9480f'));clouds(t,6,40,230,'#4a0f12','#1c0508',22,2,3);clouds(t,5,130,290,'#6b1a12','#2a080a',34,1.5,13);
@@ -443,7 +444,7 @@ draw(t,Z){const z=1+E(Z,0,38)*.14,h=.35+E(Z,1,6)*.65+E(Z,16,18)*.12,q=CALM?0:(E(
 {sp:5,dur:40,rec:[[8,2]],th:'dark',name:'8. âyet: nimetler',st:[21.9],amb:{pad:.8,heart:.35},
 html:`<div style="left:5%;top:6%;width:38.5%"><div data-t="1.5">${V('Tekâsür, 8','ثُمَّ لَتُسۡـَٔلُنَّ يَوۡمَئِذٍ عَنِ ٱلنَّعِيمِ','“O gün elbette sorguya çekileceksiniz (size bahşedilen) bütün nimetlerden.”')}</div>
 <p data-t="22" style="margin-top:3cqw">Aç oldukları bir gün hurma, et ve su ikram edilince Peygamberimiz ﷺ şöyle buyurdu: <b>“Kıyamet gününde bu nimetlerden mutlaka sorulacaksınız.”</b></p><p class="ref" data-t="23">Mealen. Müslim, Eşribe 140</p></div>`,
-note:`(Tilavet bitince.) Son âyet: “O gün elbette sorguya çekileceksiniz bütün nimetlerden.” (Tıklayın.) Bir gün Peygamber Efendimiz, Hazreti Ebû Bekir ve Hazreti Ömer açlıktan evlerinden çıkmışlardı. Ensardan biri onlara hurma, et ve su ikram etti. Doyunca Efendimiz şöyle buyurdu: “Kıyamet gününde bu nimetlerden mutlaka sorulacaksınız.” Onlar bir hurma için bunu duyduysa, biz bu sabahki kahvaltı için, gören gözümüz için, yanımızdaki ailemiz için ne diyeceğiz?`,
+note:`(Tilavet bitince.) Son âyet: {{8:“O gün elbette sorguya çekileceksiniz bütün nimetlerden.”}} (Tıklayın.) Bir gün Peygamber Efendimiz, Hazreti Ebû Bekir ve Hazreti Ömer açlıktan evlerinden çıkmışlardı. Ensardan biri onlara hurma, et ve su ikram etti. Doyunca Efendimiz şöyle buyurdu: “Kıyamet gününde bu nimetlerden mutlaka sorulacaksınız.” Onlar bir hurma için bunu duyduysa, biz bu sabahki kahvaltı için, gören gözümüz için, yanımızdaki ailemiz için ne diyeceğiz?`,
 draw(t,Z){fillAll(grad(0,H,'#0a0a1e','#16163a','#2a2350'));stars(t,60,.6);const a=.5+.08*sin(t);g.save();g.globalCompositeOperation='lighter';for(const w of[320,220,120]){g.fillStyle=grad(-20,860,`rgba(255,232,170,${a*.42})`,'rgba(255,232,170,.03)');g.beginPath();poly(1120-w*.35,-20,1120+w*.35,-20,1120+w*1.15,860,1120-w*1.15,860);g.fill()}g.restore();
  hills(835,6,.006,'#1a1636',0,0);g.fillStyle='rgba(255,235,180,.22)';g.beginPath();circ(1120,850,330,40);g.fill();
  at(1120,868,1,0,()=>{sh('#7e2740',()=>poly(-290,-22,290,-22,330,18,-330,18));sh(null,()=>poly(-262,-14,262,-14,292,10,-292,10),4,'#d9a95a')});
@@ -517,8 +518,7 @@ let cur=0,t=0,Z=0,step=0,ff=0,rt=0,auto=false,paused=false,started=true,basladi=
 try{names=JSON.parse(localStorage.getItem('tekasur-isim')||'[]')}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),spk=i=>names[i-1]?.trim()||i+'. konuşmacı';
 function load(i){hush();cur=i;t=Z=rt=step=ff=0;const s=S[i];T.className=s.th;T.innerHTML=s.html;reveal();setAmb();
- $('note').innerHTML=`<strong>${esc(spk(s.sp))}:</strong> ${s.note} <a href="#metin">Tüm metin ve isimler</a>`;
- if(started&&(i===0||S[i-1].sp!==s.sp)&&names[s.sp-1]?.trim()){$('who').textContent=names[s.sp-1];$('who').classList.add('on');clearTimeout(whoT);whoT=setTimeout(()=>$('who').classList.remove('on'),4200)}
+ $('note').innerHTML=`<strong>${esc(spk(s.sp))}:</strong> ${metinler()[i]} <a href="#metin">Tüm metin ve isimler</a>`;
  cv.setAttribute('aria-label','Sahne: '+s.name)}
 function reveal(){for(const e of T.querySelectorAll('[data-t]')){const u=e.dataset.u;e.classList.toggle('on',Z>=+e.dataset.t);e.classList.toggle('gone',!!u&&Z>=+u)}}
 function go(i){if(i<0||i>=S.length||tr)return;const n=S[i].th;tr={i,k:0,sw:false,kind:n==='hell'?'fire':n==='dawn'&&S[cur].th==='dark'?'white':'black'};T.classList.add('off');hush()}
@@ -552,9 +552,15 @@ for(const e of['pointerdown','keydown'])addEventListener(e,()=>audioInit(),{once
 $('wrap').onclick=e=>e.clientX<innerWidth/2?prv():nxt();
 addEventListener('keydown',e=>{if(!started||!$('script').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLocaleLowerCase('en');if(k==='enter'&&e.target.tagName==='A')return;
  const m={arrowright:nxt,' ':nxt,pagedown:nxt,arrowdown:nxt,enter:nxt,arrowleft:prv,pageup:prv,arrowup:prv,backspace:prv,a:()=>setAuto(!auto),p:()=>{paused=!paused;if(A.ctx)paused?A.ctx.suspend():A.ctx.resume()},s:snd,r:()=>{const q=(S[cur].rec||[]).filter(x=>x[1]<=Z).pop();if(q&&A.ctx)recite(q[0])},m:notes,f:()=>full(false)}[k];if(m){e.preventDefault();m()}});
+// konuşma metni: her tık numaralı ve belirgin; sahne sonundaki tık sonraki sahneye geçirir
+// âyet meallerini sırayla okuyanlar (âyet no → konuşmacı)
+const MEAL={1:1,2:1,3:2,4:2,5:3,6:4,7:4,8:5};
+function metinler(){let n=0;return S.map((s,i)=>{let k=0;const h=s.note.replace(/\(Tıklayın(?:, ([^)]*?))?\.?\)/g,(_,x)=>(k++,`<mark>TIKLA ${++n}</mark>${x?' <i>('+x+')</i>':''}`)).replace(/ ?\((?!tilavet bitsin)([^)]*)\) ?/g,' <i>($1)</i> ').replace(/\s*\{\{(\d):(.*?)\}\}\s*/g,(_,v,x)=>`<span class="ml"><b>${esc(spk(MEAL[v]))}, ${v}. âyetin meali:</b> ${x}</span><b class="dv">${esc(spk(s.sp))}:</b> `);
+ if(k!==(s.st||[]).length)console.error('tık sayısı uyuşmuyor',s.name,k);
+ return h+(i<S.length-1?` <mark>TIKLA ${++n}</mark> <i>(sonraki sahne${S[i+1].sp!==s.sp?', sıradaki: '+esc(spk(S[i+1].sp)):''})</i>`:'')})}
 function route(){const on=location.hash==='#metin',d=$('script');d.hidden=!on;document.body.classList.toggle('show',!on);for(const i of['wrap','note'])$(i).style.display=on?'none':'';if(!on)return;
- d.innerHTML=`<div><a href="#sunum">Sunuma dön</a><h1>Konuşma metni</h1><p>Toplam yaklaşık ${mm(TOTAL)}. Parantez içleri okunmaz: “Tıklayın” yazan yerde bir kez tıklanır.</p><details><summary>Konuşmacı isimleri</summary><div class="names" id="names">${[1,2,3,4,5].map(i=>`<label>${i}. konuşmacı<input id="isim${i}" maxlength="24" autocomplete="off" value="${esc(names[i-1]||'')}"></label>`).join('')}</div></details><details><summary>Klavye kısayolları</summary><p class="keys"><kbd>→</kbd> <kbd>↓</kbd> <kbd>Boşluk</kbd> veya ekranın sağına tık: ileri, <kbd>←</kbd> <kbd>↑</kbd> veya soluna tık: geri, <kbd>S</kbd> ses, <kbd>R</kbd> âyeti yeniden dinlet, <kbd>M</kbd> konuşma metni, <kbd>F</kbd> tam ekran, <kbd>P</kbd> duraklat, <kbd>A</kbd> otomatik</p></details>`+[1,2,3,4,5].map(n=>{const q=S.map((s,i)=>[s,i]).filter(x=>x[0].sp===n);return `<section><h2><span id="ad${n}">${esc(spk(n))}</span> (${mm(q.reduce((a,x)=>a+x[0].dur,0))})</h2>`+q.map(([s,i])=>`<h3>Sahne ${i+1}: ${s.name}, ${s.dur} sn</h3><p>${s.note}</p>`).join('')+'</section>'}).join('')+'</div>';scrollTo(0,0);
- $('names').oninput=()=>{names=[1,2,3,4,5].map(i=>$('isim'+i).value);names.forEach((_,i)=>$('ad'+(i+1)).textContent=spk(i+1));try{localStorage.setItem('tekasur-isim',JSON.stringify(names))}catch(e){}}}
+ const M=metinler();d.innerHTML=`<div><a href="#sunum">Sunuma dön</a><h1>Konuşma metni</h1><p>Toplam yaklaşık ${mm(TOTAL)}. Sarı “TIKLA” yazan yerde bir kez tıklanır, parantez içleri okunmaz.</p><p><b>Âyet meallerini okuyanlar:</b> 1–2. âyet ${esc(spk(1))}, 3–4. âyet ${esc(spk(2))}, 5. âyet ${esc(spk(3))}, 6–7. âyet ${esc(spk(4))}, 8. âyet ${esc(spk(5))}</p><details><summary>Konuşmacı isimleri</summary><div class="names" id="names">${[1,2,3,4,5].map(i=>`<label>${i}. konuşmacı<input id="isim${i}" maxlength="24" autocomplete="off" value="${esc(names[i-1]||'')}"></label>`).join('')}</div></details><details><summary>Klavye kısayolları</summary><p class="keys"><kbd>→</kbd> <kbd>↓</kbd> <kbd>Boşluk</kbd> veya ekranın sağına tık: ileri, <kbd>←</kbd> <kbd>↑</kbd> veya soluna tık: geri, <kbd>S</kbd> ses, <kbd>R</kbd> âyeti yeniden dinlet, <kbd>M</kbd> konuşma metni, <kbd>F</kbd> tam ekran, <kbd>P</kbd> duraklat, <kbd>A</kbd> otomatik</p></details>`+[1,2,3,4,5].map(n=>{const q=S.map((s,i)=>[s,i]).filter(x=>x[0].sp===n);return `<section><h2><span id="ad${n}">${esc(spk(n))}</span> (${mm(q.reduce((a,x)=>a+x[0].dur,0))})</h2>`+q.map(([s,i])=>`<h3>Sahne ${i+1}: ${s.name}, ${s.dur} sn</h3><p>${M[i]}</p>`).join('')+'</section>'}).join('')+'</div>';scrollTo(0,0);
+ $('names').oninput=()=>{names=[1,2,3,4,5].map(i=>$('isim'+i).value);try{localStorage.setItem('tekasur-isim',JSON.stringify(names))}catch(e){}}; $("names").onchange=()=>{route();document.querySelector("#script details").open=true}}
 addEventListener('hashchange',route);
 load(0);route();window.focus();window.sunum={seek(i,x){paused=true;tr=null;load(i);t=Z=x;reveal();render()},get durum(){return{cur,Z,step,rt,ses:rs&&rs.n}},S}; // deneme için
 Promise.all(['800 30px Metin','600 30px Metin','700 30px Amiri'].map(f=>document.fonts.load(f,'ağ'))).finally(()=>requestAnimationFrame(frame));
