@@ -54,15 +54,8 @@ button,input{font:inherit}
 .day b{font-weight:800}
 #who{position:absolute;right:2.2cqw;top:2.2cqw;background:#1d1a2b;color:#fff;font:800 1.8cqw/1 Metin;padding:.9cqw 1.4cqw;border-radius:9cqw;opacity:0;transform:translateX(3cqw);transition:.5s}
 #who.on{opacity:1;transform:none}
-#bar{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:#14111ff2;border-radius:14px;padding:6px;transition:opacity .3s;max-width:calc(100vw - 16px);z-index:5}
-#bar.hide{opacity:0;pointer-events:none}
-#bar:focus-within{opacity:1;pointer-events:auto}
-#bar button{min-width:44px;height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
-#bar button:hover{background:#ffffff22}
-#bar button[aria-pressed=true]{background:#ffcf33;color:#1d1a2b}
-#clock{padding:0 8px;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}
 :focus-visible{outline:3px solid #ffcf33;outline-offset:2px}
-#note{position:fixed;left:0;right:0;bottom:0;background:#14111ff5;padding:16px 24px 70px;font-size:clamp(16px,1.7vw,24px);z-index:4;max-height:50vh;overflow:auto}
+#note{position:fixed;left:0;right:0;bottom:0;background:#14111ff5;padding:16px 24px 20px;font-size:clamp(16px,1.7vw,24px);z-index:4;max-height:50vh;overflow:auto}
 #note a{color:#9fd0ff;white-space:nowrap}
 #note strong{color:#ffcf33}
 details{margin-top:16px}summary{cursor:pointer;min-height:32px;font-weight:800}
@@ -80,7 +73,6 @@ kbd{font:inherit;font-weight:800;background:#1d1a2b;color:#fff;border-radius:6px
 #script p{margin:0 0 6px}
 #script a{color:#b03a12;font:600 16px Metin}
 @media print{#script{padding:0}#script a{display:none}#script section{break-inside:avoid}}
-@media(max-width:700px){#bar button{padding:0 9px;min-width:40px}#bar .w{display:none}}
 </style>
 </head>
 <body>
@@ -88,15 +80,6 @@ kbd{font:inherit;font-weight:800;background:#1d1a2b;color:#fff;border-radius:6px
  <div id="stage"><canvas id="cv" role="img" aria-label="Animasyonlu sahne"></canvas><div id="txt" aria-live="polite"></div><div id="who"></div></div>
 </main>
 <div id="note" hidden></div>
-<nav id="bar" class="hide" aria-label="Sunum kontrolleri">
- <button id="bP" aria-label="Önceki sahne">‹ <span class="w">Geri</span></button>
- <span id="clock">1/16</span>
- <button id="bN" aria-label="Sonraki sahne"><span class="w">İleri</span> ›</button>
- <button id="bA" aria-pressed="false">Otomatik</button>
- <button id="bS" aria-pressed="true">Ses</button>
- <button id="bT" aria-pressed="false">Metin</button>
- <button id="bF">Tam ekran</button>
-</nav>
 <div id="script" hidden></div>
 <script>
 {
@@ -515,7 +498,7 @@ function tickSnd(t,p,Z,z){if(!A.ctx)return;for(const[n,b]of S[cur].rec||[])if(z<
 const $=i=>document.getElementById(i),T=$('txt'),TOTAL=S.reduce((a,s)=>a+s.dur,0);
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches?1:0;
 const HIZ=1.5; // animasyon hızı: büyütürsen hızlanır
-let cur=0,t=0,Z=0,step=0,ff=0,rt=0,auto=false,paused=false,started=true,basladi=false,pend=false,tr=null,tot=0,whoT=0,names=[];
+let cur=0,t=0,Z=0,step=0,ff=0,rt=0,auto=false,paused=false,started=true,basladi=false,pend=0,tr=null,tot=0,whoT=0,names=[];
 try{names=JSON.parse(localStorage.getItem('tekasur-isim')||'[]')}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),spk=i=>names[i-1]?.trim()||i+'. konuşmacı';
 function load(i){hush();cur=i;t=Z=rt=step=ff=0;const s=S[i];T.className=s.th;T.innerHTML=s.html;reveal();setAmb();
@@ -536,29 +519,29 @@ let last=0;function frame(now){requestAnimationFrame(frame);if(document.hidden||
  if(!paused){const p=t,z=Z,st=S[cur].st||[];t+=dt*HIZ;rt+=dt;if(basladi)tot+=dt;
   if(Z<ff)Z=min(ff,Z+dt*HIZ*14); // tıklandı: sıradaki durağa hızla sar
   else{Z=min(Z+dt*HIZ,auto||step>=st.length?1e9:max(Z,st[step]-.02));tickSnd(t,p,Z,z)}}
- if(tr){tr.k+=min(dt,.1)/.6;if(!tr.sw&&tr.k>=.47){tr.sw=true;load(tr.i)}if(tr.k>=1){tr=null;if(pend){pend=false;nxt()}}}
+ if(tr){tr.k+=min(dt,.1)/.6;if(!tr.sw&&tr.k>=.47){tr.sw=true;load(tr.i);if(tr.son){step=(S[cur].st||[]).length;Z=60;reveal()}}if(tr.k>=1){tr=null;const p=pend;pend=0;if(p)p>0?nxt():prv()}}
  if(auto&&started&&!paused&&!tr&&rt>=S[cur].dur&&cur<S.length-1)go(cur+1);
- render();reveal();if(floor(now/250)!==floor((now-dt*1000)/250))clock()}
+ render();reveal()}
 const mm=s=>floor(s/60)+':'+String(floor(s%60)).padStart(2,'0');
-function clock(){$('clock').textContent=`${cur+1}/${S.length}  ${mm(tot)}`}
-// ileri: sahnede sırada bekleyen adım varsa onu getir, yoksa sonraki sahne. geri: bir önceki adım ya da sahne
-function nxt(){basladi=true;if(tr){pend=true;return}const st=S[cur].st||[];if(!auto&&step<st.length)ff=st[step++];else go(cur+1)}
-function prv(){if(tr)return;if(!auto&&step>0){hush();step--;ff=0;Z=step?S[cur].st[step-1]:0;reveal()}else go(cur-1)}
+// ileri: sahnede sırada bekleyen adım varsa onu getir, yoksa sonraki sahne. geri: PowerPoint gibi önceki adımın ya da önceki sahnenin tamamlanmış hâli
+function nxt(){basladi=true;if(tr){pend=1;return}const st=S[cur].st||[];if(!auto&&step<st.length)ff=st[step++];else go(cur+1)}
+function prv(){if(tr){pend=-1;return}const st=S[cur].st||[];ff=0;if(!auto&&step>0){hush();step--;Z=st[step]-.02;reveal()}else if(cur>0){go(cur-1);if(tr)tr.son=true}}
 function full(on){const d=document;if(d.fullscreenElement){if(!on)d.exitFullscreen()}else d.documentElement.requestFullscreen?.().catch(()=>{})}
-function setAuto(v){auto=v;if(v)basladi=true;ff=0;step=(S[cur].st||[]).filter(x=>x<=Z).length;$('bA').setAttribute('aria-pressed',v)}
-function snd(){A.on=!A.on;$('bS').setAttribute('aria-pressed',A.on);audioInit();if(A.m)A.m.gain.setTargetAtTime(A.on?.55:0,A.ctx.currentTime,.1)}
-function notes(){const n=$('note');n.hidden=!n.hidden;$('bT').setAttribute('aria-pressed',!n.hidden)}
-let hid=0;function wake(){if(!started)return;$('bar').classList.remove('hide');document.body.style.cursor='';clearTimeout(hid);hid=setTimeout(()=>{$('bar').classList.add('hide');document.body.style.cursor='none'},2600)}
+function setAuto(v){auto=v;if(v)basladi=true;ff=0;step=(S[cur].st||[]).filter(x=>x<=Z).length;}
+function snd(){A.on=!A.on;audioInit();if(A.m)A.m.gain.setTargetAtTime(A.on?.55:0,A.ctx.currentTime,.1)}
+function notes(){const n=$('note');n.hidden=!n.hidden}
+let hid=0;function wake(){document.body.style.cursor='';clearTimeout(hid);hid=setTimeout(()=>document.body.style.cursor='none',2000)}
 addEventListener('pointermove',wake);
-$('bP').onclick=prv;$('bN').onclick=nxt;$('bA').onclick=()=>setAuto(!auto);$('bS').onclick=snd;$('bT').onclick=notes;$('bF').onclick=()=>full(false);for(const e of['pointerdown','keydown'])addEventListener(e,()=>audioInit(),{once:true}); // tarayıcı sesi ancak ilk dokunuştan sonra açar
-$('wrap').onclick=nxt;
-addEventListener('keydown',e=>{if(!started||!$('script').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLocaleLowerCase('en');if(k===' '&&e.target.tagName==='BUTTON')return;
- const m={arrowright:nxt,' ':nxt,pagedown:nxt,arrowleft:prv,pageup:prv,a:()=>setAuto(!auto),p:()=>{paused=!paused;if(A.ctx)paused?A.ctx.suspend():A.ctx.resume()},s:snd,r:()=>{const q=(S[cur].rec||[]).filter(x=>x[1]<=Z).pop();if(q&&A.ctx)recite(q[0])},m:notes,f:()=>full(false)}[k];if(m){e.preventDefault();m()}});
-function route(){const on=location.hash==='#metin',d=$('script');d.hidden=!on;document.body.classList.toggle('show',!on);for(const i of['wrap','bar','note'])$(i).style.display=on?'none':'';if(!on)return;
- d.innerHTML=`<div><a href="#sunum">Sunuma dön</a><h1>Konuşma metni</h1><p>Toplam yaklaşık ${mm(TOTAL)}. Parantez içleri okunmaz: “Tıklayın” yazan yerde bir kez tıklanır.</p><details><summary>Konuşmacı isimleri</summary><div class="names" id="names">${[1,2,3,4,5].map(i=>`<label>${i}. konuşmacı<input id="isim${i}" maxlength="24" autocomplete="off" value="${esc(names[i-1]||'')}"></label>`).join('')}</div></details><details><summary>Klavye kısayolları</summary><p class="keys"><kbd>→</kbd> <kbd>Boşluk</kbd> veya tık: ileri, <kbd>←</kbd> geri, <kbd>S</kbd> ses, <kbd>R</kbd> âyeti yeniden dinlet, <kbd>M</kbd> konuşma metni, <kbd>F</kbd> tam ekran, <kbd>P</kbd> duraklat, <kbd>A</kbd> otomatik</p></details>`+[1,2,3,4,5].map(n=>{const q=S.map((s,i)=>[s,i]).filter(x=>x[0].sp===n);return `<section><h2><span id="ad${n}">${esc(spk(n))}</span> (${mm(q.reduce((a,x)=>a+x[0].dur,0))})</h2>`+q.map(([s,i])=>`<h3>Sahne ${i+1}: ${s.name}, ${s.dur} sn</h3><p>${s.note}</p>`).join('')+'</section>'}).join('')+'</div>';scrollTo(0,0);
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>audioInit(),{once:true}); // tarayıcı sesi ancak ilk dokunuştan sonra açar
+// ekranın sağ yarısı ileri, sol yarısı geri
+$('wrap').onclick=e=>e.clientX<innerWidth/2?prv():nxt();
+addEventListener('keydown',e=>{if(!started||!$('script').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLocaleLowerCase('en');if(k==='enter'&&e.target.tagName==='A')return;
+ const m={arrowright:nxt,' ':nxt,pagedown:nxt,arrowdown:nxt,enter:nxt,arrowleft:prv,pageup:prv,arrowup:prv,backspace:prv,a:()=>setAuto(!auto),p:()=>{paused=!paused;if(A.ctx)paused?A.ctx.suspend():A.ctx.resume()},s:snd,r:()=>{const q=(S[cur].rec||[]).filter(x=>x[1]<=Z).pop();if(q&&A.ctx)recite(q[0])},m:notes,f:()=>full(false)}[k];if(m){e.preventDefault();m()}});
+function route(){const on=location.hash==='#metin',d=$('script');d.hidden=!on;document.body.classList.toggle('show',!on);for(const i of['wrap','note'])$(i).style.display=on?'none':'';if(!on)return;
+ d.innerHTML=`<div><a href="#sunum">Sunuma dön</a><h1>Konuşma metni</h1><p>Toplam yaklaşık ${mm(TOTAL)}. Parantez içleri okunmaz: “Tıklayın” yazan yerde bir kez tıklanır.</p><details><summary>Konuşmacı isimleri</summary><div class="names" id="names">${[1,2,3,4,5].map(i=>`<label>${i}. konuşmacı<input id="isim${i}" maxlength="24" autocomplete="off" value="${esc(names[i-1]||'')}"></label>`).join('')}</div></details><details><summary>Klavye kısayolları</summary><p class="keys"><kbd>→</kbd> <kbd>↓</kbd> <kbd>Boşluk</kbd> veya ekranın sağına tık: ileri, <kbd>←</kbd> <kbd>↑</kbd> veya soluna tık: geri, <kbd>S</kbd> ses, <kbd>R</kbd> âyeti yeniden dinlet, <kbd>M</kbd> konuşma metni, <kbd>F</kbd> tam ekran, <kbd>P</kbd> duraklat, <kbd>A</kbd> otomatik</p></details>`+[1,2,3,4,5].map(n=>{const q=S.map((s,i)=>[s,i]).filter(x=>x[0].sp===n);return `<section><h2><span id="ad${n}">${esc(spk(n))}</span> (${mm(q.reduce((a,x)=>a+x[0].dur,0))})</h2>`+q.map(([s,i])=>`<h3>Sahne ${i+1}: ${s.name}, ${s.dur} sn</h3><p>${s.note}</p>`).join('')+'</section>'}).join('')+'</div>';scrollTo(0,0);
  $('names').oninput=()=>{names=[1,2,3,4,5].map(i=>$('isim'+i).value);names.forEach((_,i)=>$('ad'+(i+1)).textContent=spk(i+1));try{localStorage.setItem('tekasur-isim',JSON.stringify(names))}catch(e){}}}
 addEventListener('hashchange',route);
-load(0);route();clock();window.sunum={seek(i,x){paused=true;tr=null;load(i);t=Z=x;reveal();render()},get durum(){return{cur,Z,step,rt,ses:rs&&rs.n}},S}; // deneme için
+load(0);route();window.focus();window.sunum={seek(i,x){paused=true;tr=null;load(i);t=Z=x;reveal();render()},get durum(){return{cur,Z,step,rt,ses:rs&&rs.n}},S}; // deneme için
 Promise.all(['800 30px Metin','600 30px Metin','700 30px Amiri'].map(f=>document.fonts.load(f,'ağ'))).finally(()=>requestAnimationFrame(frame));
 }
 </script>
