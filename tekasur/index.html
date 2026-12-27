@@ -124,7 +124,6 @@ const mk=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h
 const VIG=mk(400,225,k=>{const G=k.createRadialGradient(200,105,70,200,112,235);G.addColorStop(0,'#0000');G.addColorStop(1,'#000');k.fillStyle=G;k.fillRect(0,0,400,225)});
 const vig=a=>{g.save();g.globalAlpha=a;g.drawImage(VIG,-60,-60,W+120,H+120);g.restore()};
 const GR=mk(256,256,k=>{const d=k.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}k.putImageData(d,0,0)});
-const tone=t=>{g.save();g.globalCompositeOperation='saturation';g.globalAlpha=.36;fillAll('#808080');g.globalCompositeOperation='multiply';g.globalAlpha=.5;fillAll(grad(0,H,'#dfe3ee','#f4e3c6'));g.restore();vig(.32);grain(t,.05)};
 let LOW=false;const grain=(t,a=.06)=>{if(LOW)return;g.save();g.globalAlpha=a;g.globalCompositeOperation='overlay';const o=floor(t*12);g.translate(-rnd(o)*256,-rnd(o+9)*256);g.fillStyle=g.createPattern(GR,'repeat');g.fillRect(0,0,W+256,H+256);g.restore()};
 
 /* ---------- KARAKTER ---------- */
@@ -288,7 +287,7 @@ const S=[
 html:`<div style="left:6%;top:21%;width:52%"><h1 data-t=".5" style="color:#ffcf33">Tekâsür Sûresi</h1></div>
 <div style="left:6%;top:57%"><div class="box" data-t="1.6" style="width:44cqw"><h2>Çokluk yarışı</h2><p>Daha fazlası, hep daha fazlası… Peki nereye kadar?</p></div></div>`,
 note:`Selamün aleyküm arkadaşlar. Bugün size sekiz kısacık âyetten oluşan ama hepimizin hayatını anlatan bir sûreyi, Tekâsür sûresini anlatacağız.`,
-draw(t,Z){daySky(t,'#5f92c4','#bcd6e6','#f8e8cc');sun(1250,300,60,'#fff4d6','#ffd890');clouds(t,5,150,430,'#fff','#d5dcea',7,1);hills(700,26,.004,'#7fd08a',t*3);
+draw(t,Z){daySky(t);sun(1250,300,60,'#fff4d6','#ffd890');clouds(t,5,150,430,'#fff','#bfe0fb',7,1);hills(700,26,.004,'#7fd08a',t*3);
  hills(790,34,.0032,'#4fb765',500,5);tree(1490,800,1.1);tree(90,850,1);
  for(let i=0;i<8;i++){const a=t*.12+i*TAU/8;g.globalAlpha=E(Z,1+i*.25,2.4+i*.25)*.95;item(LUX[i],1170+cos(a)*330,430+sin(a)*230,1,sin(t*.5+i)*.08)}g.globalAlpha=1;
  chr(1170,835,t,{...EMIR,s:1.5,pose:'stand',mood:'mild',up:1,look:sin(t*.5)*.5});
@@ -331,7 +330,7 @@ draw(t,Z){const k=E(Z,17,21);fillAll(grad(0,H,mix('#3fa4ec','#e8894a',k),mix('#a
 html:`<div class="c" style="top:3.5%;width:74%"><div class="box" data-t="1.6">${V('Tekâsür, 1','أَلۡهَىٰكُمُ ٱلتَّكَاثُرُ','“Nesep ve malla böbürlenip yarışma sizleri oyaladıkça oyaladı;”')}</div></div>
 <div class="c" style="top:87%;width:80%"><div class="box" data-t="16" style="padding-block:.7cqw"><p><b>Oyalanmak:</b> önemsizin peşinde koşarken asıl önemli olanı unutmak.</p></div></div>`,
 note:`(Tilavet bitince.) Birinci âyet: “Nesep ve malla böbürlenip yarışma sizleri oyaladıkça oyaladı.” (Tıklayın.) Dikkat edin, âyet “oyaladı” diyor. Bugün ölü saymıyoruz belki; takipçi sayıyoruz, beğeni sayıyoruz. Kimin telefonu daha yeni, kimin ayakkabısı daha pahalı, kimin arabası daha hızlı? Hep koşuyoruz. Ama kimse durup sormuyor: Bu yarışın bitiş çizgisi nerede?`,
-draw(t,Z){daySky(t,'#5b8cc0','#b3d2e6','#f3e6cf');clouds(t,5,330,470,'#fff','#bfe0fb',-30,1.1);
+draw(t,Z){daySky(t,'#2a86e4','#7fd0ff','#d6f6ff');clouds(t,5,330,470,'#fff','#bfe0fb',-30,1.1);
  city(t*60,690,'#7fb2e8','#a9d2f7',.95);city(t*170,740,'#4d7fd0','#ffe9a0',.8,40);
  g.fillStyle='#e8663f';g.fillRect(0,720,W,200);g.fillStyle='#c94f2f';g.fillRect(0,720,W,12);g.fillStyle='#fff';for(let i=0;i<9;i++){const x=(i*240-(t*620)%240)-60;g.beginPath();poly(x,800,x+130,800,x+118,810,x-12,810);g.fill()}
  speed(t,4,'#fff',.3);
@@ -532,7 +531,7 @@ function drawTr(){const a=tr.k<.45?E(tr.k,0,.42):1-E(tr.k,.5,1);
 let QW=1920,pn=0,ps=0;function perf(dt){if(dt>.3)return;ps+=dt;if(++pn<24)return;const m=ps/pn;pn=ps=0;if(m>.027&&QW>640){QW=max(640,min(QW,CW)*.75);LOW=QW<1300;size()}}
 let CW=0;function size(){const r=$('stage').getBoundingClientRect(),w=Math.round(min(QW,r.width*(devicePixelRatio||1)));if(w&&w!==CW){CW=w;cv.width=w;cv.height=Math.round(w*9/16)}}
 new ResizeObserver(size).observe($('stage'));size();
-function render(){g.setTransform(cv.width/W,0,0,cv.width/W,0,0);g.globalAlpha=1;S[cur].draw(t,Z);if(S[cur].th==='day')tone(t);if(tr)drawTr()}
+function render(){g.setTransform(cv.width/W,0,0,cv.width/W,0,0);g.globalAlpha=1;S[cur].draw(t,Z);if(tr)drawTr()}
 let last=0;function frame(now){requestAnimationFrame(frame);if(document.hidden||!$('script').hidden){last=now;return}const dt=min(.35,(now-last)/1000);last=now;perf(dt);
  if(!paused){const p=t,z=Z,st=S[cur].st||[];t+=dt*HIZ;rt+=dt;if(basladi)tot+=dt;
   if(Z<ff)Z=min(ff,Z+dt*HIZ*14); // tıklandı: sıradaki durağa hızla sar
